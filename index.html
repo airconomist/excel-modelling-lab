@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A step-by-step guide to building, testing and interpreting input–output models in Excel, with a pathway to CGE modelling.">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>Airconomist | Excel Modelling Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap masthead">
+    <a href="./" class="brand"><img src="logo.png" alt="Airconomist" width="170" height="56"></a>
+    <nav aria-label="Main navigation"><a href="#lessons">IO guide</a><a href="#cge">CGE roadmap</a><a href="#sources">References</a></nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Airconomist / Excel Modelling Lab</p>
+        <h1 id="title">Learn economic<br>modelling in Excel<span class="accent">.</span></h1>
+        <p class="hero-copy">Build an input–output model in Excel, trace a policy shock through the economy, and explain the result in your own words. Follow a worked case study, then apply the same method to an IO table for your economy of interest.</p>
+        <div class="actions"><a class="button primary" href="#lessons">Start the IO guide</a><a class="text-link" href="#cge">See the CGE roadmap</a></div>
+      </div>
+      <figure class="hero-figure">
+        <figcaption>Modelling curriculum</figcaption>
+        <p class="case-title">From source tables<br>to policy simulation.</p>
+        <div class="hero-result"><span>Part 1</span><strong>Build an IO model</strong></div>
+        <div class="hero-result"><span>Part 2</span><strong>Develop a CGE model</strong></div>
+        <a href="#lessons">Start with the benchmark accounts <span aria-hidden="true">↓</span></a>
+      </figure>
+    </section>
+    <section class="wrap philosophy" aria-labelledby="foundations-title">
+      <p class="eyebrow">Why start with Excel?</p>
+      <div>
+        <h2 id="foundations-title">AI can give you a result in seconds. Can you explain how the model got there?</h2>
+        <p>Say a model estimates that RM1 billion in construction investment adds RM690.5 million to GDP. To explain that result, you need to follow the shock from construction to its suppliers and understand which transactions contribute to GDP. You also need to know which assumptions drive the estimate.</p>
+        <p>In Excel, you build that chain cell by cell. You can see the input coefficients, change an assumption, and trace the effect on the final number. That’s the foundation for using AI-generated results with confidence, explaining them clearly, and knowing when to question them.</p>
+      </div>
+    </section>
+    <section id="lessons" class="wrap bundle curriculum">
+      <p class="eyebrow">Part 1 · Input–output modelling</p>
+      <h2>Build an IO model in Excel.</h2>
+      <p class="section-lead">Start with the benchmark accounts and work towards a validated simulation. Use the same sector order throughout. The two-sector workbook illustrates the core calculation in steps 3–6.</p>
+      <ol class="module-list">
+        <li><details open><summary>Define the question and the benchmark</summary><p>Write down the policy question, economy, base year, sector detail and price basis. Choose a quantity model for demand changes, a price model for cost pass-through, or an extended quantity model for additional resource requirements.</p><p><strong>Checkpoint.</strong> Identify the shock, its units, and the result you want to report before touching Excel.</p></details></li>
+        <li><details><summary>Prepare the source tables and sector mapping</summary><p>Keep an untouched source sheet. Obtain a square product-by-product or industry-by-industry IO table with intermediate transactions, final demand, output and primary inputs. If you have only supply–use tables, document the valuation adjustments and assumptions used to derive the square table. Align domestic and import blocks, margins, and taxes with the chosen price basis.</p><p><strong>In Excel.</strong> Map each original sector to one model sector. Aggregate transactions across both rows and columns and aggregate the associated final-demand, output and primary-input entries. Aggregate flows before calculating coefficients.</p><p><strong>Checkpoint.</strong> Match totals to the source and keep a record of the mapping, units and any adjustments.</p></details></li>
+        <li><details><summary>Balance the benchmark and calculate technical coefficients</summary><p>For a domestic model, put domestic intermediate flows in <var>Z</var>, domestic final demand in <var>y</var> and gross output in <var>x</var>. Check row totals against output. Check that intermediate and primary cost components reconcile to output on the same valuation basis, accounting for imports and relevant taxes where applicable.</p><p><strong>In Excel.</strong> Divide each cell in column <var>j</var> of <var>Z</var> by the gross output of purchasing sector <var>j</var> to obtain <var>A</var>. Keep the output reference fixed by row when filling down. Resolve zero-output sectors before dividing.</p><p><strong>Checkpoint.</strong> Multiplying each coefficient column by its output should reconstruct its original flow column.</p></details></li>
+        <li><details><summary>Build the Leontief inverse and reproduce the baseline</summary><p><strong>In Excel.</strong> Create an identity matrix <var>I</var>, subtract <var>A</var> cell by cell, and calculate <code>MINVERSE(I_minus_A)</code> to obtain <var>L</var>. Use <code>MMULT(L, y)</code> to calculate baseline output. Give spilled arrays a clear range and maintain the same dimensions and order for each block.</p><p><strong>Checkpoint.</strong> Verify that <code>MMULT(I_minus_A,L)</code> is close to the identity and that <var>Ly</var> reproduces benchmark output within a stated rounding tolerance. Investigate failures before running a shock.</p></details></li>
+        <li><details><summary>Run a demand shock and calculate output and value added</summary><p><strong>In Excel.</strong> Enter additional domestic final demand as a sector vector <var>Δy</var>. Calculate <var>Δx = LΔy</var>. For a fixed-coefficient value-added estimate, divide benchmark value added by sector output and multiply each coefficient by its sector’s output change. Sum the sector results. Reconcile any net product taxes separately when reporting GDP at market prices.</p><p><strong>Checkpoint.</strong> A zero shock gives zero change. Doubling the shock doubles the results. Gross output includes intermediate production, while value added deducts intermediate consumption.</p></details></li>
+        <li><details><summary>Trace a two-sector calculation in Excel</summary><p>In the workbook, add 10 million to Manufacturing final demand. The model gives approximately 1.82 million in additional Agriculture output and 14.55 million in additional Manufacturing output. Double the shock, then clear it, and compare both results.</p><p><a href="Two-Sector-IO-Exercise.xlsx" download>Download the companion worksheet for steps 3–6</a></p></details></li>
+        <li><details><summary>Build a cost pass-through model</summary><p><strong>In Excel.</strong> Convert a cost component’s percentage shock into a unit-cost change by multiplying it by its benchmark cost share. Construct a sector vector <var>Δv</var> of these changes. Use <code>MMULT(TRANSPOSE(L), delta_v)</code> for <var>Δp</var> under fixed input shares and full pass-through. With benchmark prices normalized to one, express the changes as percentages.</p><p><strong>Checkpoint.</strong> Report the direct unit-cost effect separately from the supply-chain effect <var>Δp − Δv</var>. This model estimates sector output prices. A consumer-price estimate requires a separate bridge to consumption weights and valuation.</p></details></li>
+        <li><details><summary>Add water, energy and employment accounts</summary><p><strong>In Excel.</strong> Match each satellite account to the IO sectors and benchmark year. Divide each sector’s use or employment by its benchmark output. Multiply each intensity by its sector’s <var>Δx</var> and sum across sectors for each resource.</p><p><strong>Checkpoint.</strong> Reproduce the matched benchmark totals and show the units. Employment results represent requirements at benchmark intensities.</p></details></li>
+        <li><details><summary>Document, test and report the scenario</summary><p>Record data sources, sector mapping, baseline checks, assumptions and the shock definition. Save a zero-shock benchmark and a separate scenario. Report the baseline, change, units and the industries driving the result. Explain fixed input requirements, the absence of supply constraints in the quantity model, and how imports were treated.</p><p><a href="#example">See the Malaysia construction application</a></p></details></li>
+      </ol>
+    </section>
+    <section id="cge" class="wrap bundle curriculum">
+      <p class="eyebrow">Part 2 · CGE roadmap</p>
+      <h2>From IO accounts to a CGE model.</h2>
+      <p class="section-lead">Begin with one market block, then connect the accounts, behaviours and market-clearing equations in a full benchmark model.</p>
+      <ol class="module-list">
+        <li><details><summary>Build and balance a Social Accounting Matrix</summary><p>Extend the benchmark with factor incomes, households, government, savings and investment, and the rest of the world. Define the account convention and check that receipts and payments reconcile for every account.</p></details></li>
+        <li><details><summary>Develop a single market or production block</summary><p>Start with one activity and its factor inputs. Specify the production function and what stays exogenous in the exercise. Calibrate to benchmark quantities and cost shares, then test sensitivity to substitution elasticities.</p></details></li>
+        <li><details><summary>Connect behaviour, markets and macroeconomic closures</summary><p>Add household demand, factor markets, government, and trade as appropriate. Specify market-clearing equations. State what adjusts in the government, savings–investment and external balances, and choose a price numeraire.</p></details></li>
+        <li><details><summary>Calibrate, solve and replicate the benchmark</summary><p>Use benchmark flows to calibrate shares and document elasticities from external evidence. Solve the no-shock model first. Check benchmark replication, equation residuals, market balances and consistency with the chosen closure.</p></details></li>
+        <li><details><summary>Run a policy experiment and test sensitivity</summary><p>Apply a single defined shock, compare to the benchmark, and trace how prices, quantities and incomes adjust. Re-run with plausible alternative elasticities or closures, and explain which conclusions depend on them.</p></details></li>
+      </ol>
+    </section>
+    <section id="example" class="example">
+      <div class="wrap example-layout">
+        <div class="section-intro">
+          <p class="eyebrow">Application</p>
+          <h2>Follow one shock through the economy.</h2>
+          <p>Construction buys inputs from other industries. Gross output counts those intermediate sales, while GDP measures value added and net product taxes.</p>
+          <p>This application shows how the quantity model and its resource extensions work together.</p>
+        </div>
+        <div class="calculator">
+          <label for="investment">Additional construction investment</label>
+          <div class="range-header"><output id="amount" for="investment">RM1.00 billion</output><button type="button" id="reset">Reset</button></div>
+          <input id="investment" type="range" min="0" max="2000" value="1000" step="50">
+          <div class="range-bounds"><span>RM0</span><span>RM2 billion</span></div>
+          <div class="result-grid" aria-live="polite">
+            <div><span>Gross output</span><strong id="gross">RM2.034bn</strong></div>
+            <div><span>GDP</span><strong id="gdp">RM690.5m</strong></div>
+            <div><span>Industry water use</span><strong id="water">8.76m m³</strong></div>
+            <div><span>Industry energy end-use</span><strong id="energy">22.98 ktoe</strong></div>
+            <div><span>Employment requirements</span><strong id="employment">11,651 persons</strong></div>
+          </div>
+          <p class="model-note">Illustrative simulation using fixed 2015 coefficients. Employment figures measure modelled requirements under those assumptions. <a href="#sources">Data and method</a></p>
+        </div>
+      </div>
+    </section>
+<section id="community" class="example"><div class="wrap"><h2>Share a modelling question.</h2><p>Suggest an exercise, share a use case, or flag a correction.</p><p><a href="mailto:airconomistlab@gmail.com?subject=Excel%20Modelling%20Lab">Contact Airconomist</a></p></div></section>
+<section id="sources" class="wrap source-section">
+      <details>
+        <summary>Data, modelling method and further reading</summary>
+        <p>The example uses the workbook’s five-sector aggregation of Malaysia’s 2015 IO tables. The interactive results scale the worked shock using the fixed coefficients of a linear quantity model. Employment estimates use industry shares calibrated to the published DOSM employment totals by skill group.</p>
+        <ul>
+          <li><a href="https://www.usp.br/nereus/?p=8794">NEREUS Applied General Equilibrium Models I and II</a></li><li><a href="https://unstats.un.org/unsd/nationalaccount/capdev/resources/details?resourceid=38&amp;resourcetype=handbook">UN handbook on supply, use and input–output tables</a></li><li><a href="https://www.ifpri.org/project/nexus-project/">IFPRI Social Accounting Matrix resources</a></li><li><a href="https://www.dosm.gov.my/portal-main/release-content/malaysia-input-output-tables-2015">DOSM Malaysia Input–Output Tables, 2015</a></li>
+          <li><a href="https://www.dosm.gov.my/portal-main/release-content/myseea-psut-water-account-2015">DOSM MySEEA Water Account, 2015</a></li>
+          <li><a href="https://www.dosm.gov.my/portal-main/release-archive/myseea-psut-energy-2015">DOSM MySEEA PSUT Energy, 2015</a></li>
+          <li><a href="https://www.dosm.gov.my/portal-main/release-content/labour-force-survey-report-malaysia-2015">DOSM Labour Force Survey, 2015</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <div><strong>Airconomist</strong><p>What if? Let’s model it.</p></div>
+    <div class="socials"><a href="https://www.threads.com/@airconomist">Threads</a><a href="https://www.youtube.com/@Airconomist">YouTube</a><a href="mailto:airconomistlab@gmail.com">Contact</a></div>
+    <small>© 2026 Airconomist</small>
+  </footer>
+</body>
+</html>
