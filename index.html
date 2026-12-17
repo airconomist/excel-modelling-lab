@@ -13,30 +13,55 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
     <a href="./" class="brand"><img src="logo.png" alt="Airconomist" width="170" height="56"></a>
-    <nav aria-label="Main navigation"><a href="#lessons">IO guide</a><a href="#cge">CGE roadmap</a><a href="#sources">References</a></nav>
+    <nav aria-label="Main navigation"><a href="#example">Simulator</a><a href="#lessons">IO guide</a><a href="#cge">CGE roadmap</a><a href="#sources">References</a></nav>
   </header>
   <main id="main">
     <section class="wrap hero" aria-labelledby="title">
       <div>
         <p class="eyebrow">Airconomist / Excel Modelling Lab</p>
         <h1 id="title">Learn economic<br>modelling in Excel<span class="accent">.</span></h1>
-        <p class="hero-copy">Build an input–output model in Excel, trace a policy shock through the economy, and explain the result in your own words. Follow a worked case study, then apply the same method to an IO table for your economy of interest.</p>
-        <div class="actions"><a class="button primary" href="#lessons">Start the IO guide</a><a class="text-link" href="#cge">See the CGE roadmap</a></div>
+        <p class="hero-copy">See what an input–output model can tell you about a construction investment. Then build the model yourself in Excel, from the benchmark accounts through to the final result.</p>
+        <div class="actions"><a class="button primary" href="#example">Explore the model outcome</a><a class="text-link" href="#lessons">Build it from scratch</a></div>
       </div>
       <figure class="hero-figure">
-        <figcaption>Modelling curriculum</figcaption>
-        <p class="case-title">From source tables<br>to policy simulation.</p>
-        <div class="hero-result"><span>Part 1</span><strong>Build an IO model</strong></div>
-        <div class="hero-result"><span>Part 2</span><strong>Develop a CGE model</strong></div>
-        <a href="#lessons">Start with the benchmark accounts <span aria-hidden="true">↓</span></a>
+        <figcaption><span>IO MODEL OUTCOME</span><span>MALAYSIA · 2015</span></figcaption>
+        <p class="case-title">What happens after <em>RM1 billion</em> in new construction investment?</p>
+        <div class="hero-result"><span>Gross output change</span><strong>+RM2.034bn</strong></div>
+        <div class="hero-result"><span>GDP change</span><strong>+RM690.5m</strong></div>
+        <a href="#example">Change the investment amount <span aria-hidden="true">↓</span></a>
       </figure>
     </section>
+    <section id="example" class="example">
+      <div class="wrap example-layout">
+        <div class="section-intro">
+          <p class="eyebrow">IO model outcome</p>
+          <h2>See what the model calculates.</h2>
+          <p>Construction buys inputs from other industries. Gross output counts those intermediate sales, while GDP measures value added and net product taxes.</p>
+          <p>Change the investment amount to see the modelled changes in gross output, GDP, water, energy and employment requirements. The guide below shows how to build the calculations behind these results.</p>
+          <p><a class="text-link" href="#lessons">Learn how to build this model from scratch ↓</a></p>
+        </div>
+        <div class="calculator">
+          <label for="investment">Additional construction investment</label>
+          <div class="range-header"><output id="amount" for="investment">RM1.00 billion</output><button type="button" id="reset">Reset</button></div>
+          <input id="investment" type="range" min="0" max="2000" value="1000" step="50">
+          <div class="range-bounds"><span>RM0</span><span>RM2 billion</span></div>
+          <div class="result-grid" aria-live="polite">
+            <div><span>Gross output</span><strong id="gross">RM2.034bn</strong></div>
+            <div><span>GDP</span><strong id="gdp">RM690.5m</strong></div>
+            <div><span>Industry water use</span><strong id="water">8.76m m³</strong></div>
+            <div><span>Industry energy end-use</span><strong id="energy">22.98 ktoe</strong></div>
+            <div><span>Employment requirements</span><strong id="employment">11,651 persons</strong></div>
+          </div>
+          <p class="model-note">Illustrative simulation using fixed 2015 coefficients. Employment figures measure modelled requirements under those assumptions. <a href="#sources">Data and method</a></p>
+        </div>
+      </div>
+    </section>
     <section class="wrap philosophy" aria-labelledby="foundations-title">
-      <p class="eyebrow">Why start with Excel?</p>
+      <p class="eyebrow">Back to basics</p>
       <div>
         <h2 id="foundations-title">AI can give you a result in seconds. Can you explain how the model got there?</h2>
-        <p>Say a model estimates that RM1 billion in construction investment adds RM690.5 million to GDP. To explain that result, you need to follow the shock from construction to its suppliers and understand which transactions contribute to GDP. You also need to know which assumptions drive the estimate.</p>
-        <p>In Excel, you build that chain cell by cell. You can see the input coefficients, change an assumption, and trace the effect on the final number. That’s the foundation for using AI-generated results with confidence, explaining them clearly, and knowing when to question them.</p>
+        <p>As AI makes it easier to produce charts and headline estimates, the important questions are easy to skip. What went into the model? Why did these industries respond? Which assumptions would change the result?</p>
+        <p>Build the model in Excel so you can inspect every step. Start with the source table, calculate the input coefficients, check that the model reproduces the benchmark, and trace a change in demand through suppliers to output and value added. When you see an AI-generated result, that foundation gives you a way to check it and explain what drove it.</p>
       </div>
     </section>
     <section id="lessons" class="wrap bundle curriculum">
@@ -66,30 +91,6 @@
         <li><details><summary>Calibrate, solve and replicate the benchmark</summary><p>Use benchmark flows to calibrate shares and document elasticities from external evidence. Solve the no-shock model first. Check benchmark replication, equation residuals, market balances and consistency with the chosen closure.</p></details></li>
         <li><details><summary>Run a policy experiment and test sensitivity</summary><p>Apply a single defined shock, compare to the benchmark, and trace how prices, quantities and incomes adjust. Re-run with plausible alternative elasticities or closures, and explain which conclusions depend on them.</p></details></li>
       </ol>
-    </section>
-    <section id="example" class="example">
-      <div class="wrap example-layout">
-        <div class="section-intro">
-          <p class="eyebrow">Application</p>
-          <h2>Follow one shock through the economy.</h2>
-          <p>Construction buys inputs from other industries. Gross output counts those intermediate sales, while GDP measures value added and net product taxes.</p>
-          <p>This application shows how the quantity model and its resource extensions work together.</p>
-        </div>
-        <div class="calculator">
-          <label for="investment">Additional construction investment</label>
-          <div class="range-header"><output id="amount" for="investment">RM1.00 billion</output><button type="button" id="reset">Reset</button></div>
-          <input id="investment" type="range" min="0" max="2000" value="1000" step="50">
-          <div class="range-bounds"><span>RM0</span><span>RM2 billion</span></div>
-          <div class="result-grid" aria-live="polite">
-            <div><span>Gross output</span><strong id="gross">RM2.034bn</strong></div>
-            <div><span>GDP</span><strong id="gdp">RM690.5m</strong></div>
-            <div><span>Industry water use</span><strong id="water">8.76m m³</strong></div>
-            <div><span>Industry energy end-use</span><strong id="energy">22.98 ktoe</strong></div>
-            <div><span>Employment requirements</span><strong id="employment">11,651 persons</strong></div>
-          </div>
-          <p class="model-note">Illustrative simulation using fixed 2015 coefficients. Employment figures measure modelled requirements under those assumptions. <a href="#sources">Data and method</a></p>
-        </div>
-      </div>
     </section>
 <section id="community" class="example"><div class="wrap"><h2>Share a modelling question.</h2><p>Suggest an exercise, share a use case, or flag a correction.</p><p><a href="mailto:airconomistlab@gmail.com?subject=Excel%20Modelling%20Lab">Contact Airconomist</a></p></div></section>
 <section id="sources" class="wrap source-section">
